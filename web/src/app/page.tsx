@@ -21,8 +21,8 @@ export default function HomePage() {
       <ServicesSection />
       <ProcessSection />
       <BankingSection />
-      <ReferralSection />
       <ReviewsSection />
+      <ReferralSection />
       <VideoReviews />
       <FaqSection />
       <FinalCta />

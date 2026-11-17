@@ -85,6 +85,191 @@ a {
   scrollbar-width: none;
 }
 
+/* Hero Word Animation */
+
+.hero-word-window {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  height: 1.1em;
+  overflow: hidden;
+  line-height: 0.88;
+}
+
+.hero-word-track {
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  animation: hero-word-slide 12s infinite;
+  will-change: transform;
+}
+
+.hero-word-track > span {
+  display: block;
+  height: 0.88em;
+  line-height: 0.88;
+  flex: 0 0 0.88em;
+  white-space: nowrap;
+}
+
+/* Animation */
+@keyframes hero-word-slide {
+  0%, 25% {
+    transform: translateY(0);
+  }
+
+  31%, 56% {
+    transform: translateY(-1.12em);
+  }
+
+  62%, 87% {
+    transform: translateY(-2.3em);
+  }
+
+  100% {
+    transform: translateY(0em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word-track {
+    animation: none;
+  }
+}
+
+/* Trust section */
+.trust-logo-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 4rem) / 5);
+  gap: 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+
+  /* Side fade effect */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+.trust-logo-track::-webkit-scrollbar {
+  display: none;
+}
+
+.trust-logo-item {
+  display: flex;
+  min-width: 0;
+  height: 5.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.5rem;
+}
+
+.trust-logo-image-wrap {
+  display: grid;
+  width: 70%;
+  height: 4rem;
+  place-items: center;
+}
+
+.trust-logo-image {
+  width: 75%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0) invert(1);
+  opacity: 0.65;
+  transform: scale(0.92);
+  transition:
+    filter 250ms ease,
+    opacity 250ms ease,
+    transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.trust-logo-name {
+  display: block;
+  min-height: 1.25rem;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity 250ms ease,
+    transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.trust-logo-item.is-active .trust-logo-image {
+  filter: none;
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.trust-logo-item.is-active .trust-logo-name {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .trust-logo-track {
+    grid-auto-columns: calc((100% - 1.5rem) / 3);
+    gap: 0.75rem;
+  }
+
+  .trust-logo-item {
+    height: 5rem;
+    gap: 0.125rem;
+    padding: 0.25rem;
+  }
+
+  .trust-logo-image-wrap {
+    width: 75%;
+    height: 4rem;
+  }
+
+  .trust-logo-image {
+    width: 85%;
+  }
+
+  .trust-logo-name {
+    min-height: 1rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trust-logo-image,
+  .trust-logo-name {
+    transition: none;
+  }
+
+  .trust-logo-item.is-active .trust-logo-image {
+    transform: none;
+  }
+}
+
+
+
 @keyframes ticker {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }

@@ -1,4 +1,12 @@
 import type { Review, VideoReview } from "@/types";
+import airtelLogo from "@/app/companies/Airtel-Logo.svg";
+import mtnLogo from "@/app/companies/MTN-Logo.png";
+import paystackLogo from "@/app/companies/Paystack-Logo.png";
+import chatgpt from "@/app/companies/ChatGPT-Logo.svg";
+import Deepseek from "@/app/companies/DeepSeek-Logo.svg";
+import antropic from "@/app/companies/Anthropic-Logo.svg";
+import meta from "@/app/companies/Meta-Logo.svg";
+
 
 export const siteConfig = {
   name: "Brixer",
@@ -30,14 +38,57 @@ export const siteConfig = {
     "4 partner banks ready to open your account",
     "18 trademark filings processed this week"
   ],
+
+  companies: [
+    {
+      name: "Airtel",
+      logo: airtelLogo,
+    },
+    {
+      name: "MTN",
+      logo: mtnLogo,
+    },
+    {
+      name: "Paystack",
+      logo: paystackLogo,
+    },
+    {
+      name: "ChatGPT",
+      logo: chatgpt,
+    },
+    {
+      name: "DeepSeek",
+      logo: Deepseek,
+    },
+    {
+      name: "Antropic",
+      logo: antropic,
+    },
+    {
+      name: "Meta",
+      logo: meta,
+    }
+  ],
   banks: ["FCMB", "First Bank", "Zenith Bank", "Keystone Bank"],
+
   features: {
     activityTicker: true,
     videoReviews: true,
     whatsapp: false,
-    aiAssistant: false
-  }
+    aiAssistant: false,
+  },
 } as const;
+
+//vedio list
+export const videos = [
+  {
+    id: 1,
+    title: "Introduction to Brixer",
+    description: "Get to know more about Brixer.",
+    url: "https://www.facebook.com/reel/2195491477910191/",
+  },
+];
+
 
 export const reviews: Review[] = [
   {
@@ -81,6 +132,7 @@ export const faqs = [
     answer: "A corporate bank account opening request is included with any CAC registration. A standalone request is also available for ₦5,000."
   }
 ];
+
 
 
 
