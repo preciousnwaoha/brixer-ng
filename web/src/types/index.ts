@@ -51,18 +51,36 @@ export interface DemoOrder {
   paidKobo: number;
 }
 
-export interface Review {
+export interface TextReview {
   quote: string;
-  name: string;
+  customer: string;
   role: string;
   initials: string;
+
 }
+
+export type VideoProvider =
+  | "youtube"
+  | "vimeo"
+  | "facebook"
+  | "instagram"
+  | "tiktok"
+  | "direct";
 
 export interface VideoReview {
   title: string;
   customer: string;
-  provider: "youtube" | "vimeo";
-  videoId: string;
-  posterUrl?: string;
-  transcript?: string;
+  role?: string;
+  provider: VideoProvider;
+  videoUrl: string;
+  thumbnail?: string; 
 }
+
+export interface ImageReview {
+  imgSrc: string;
+  alt: string;
+  title: string;
+  customer: string;
+  role?:string
+}
+

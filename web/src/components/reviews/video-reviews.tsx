@@ -1,35 +1,40 @@
-import { PlayCircle } from "lucide-react";
-import { siteConfig, videoReviews } from "@/config/site";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { VideoReview } from "@/types";
+import ReviewCard from "./review-card";
+import { VideoPlayer } from "@/app/videos/video-player";
 
-export function VideoReviews() {
-  if (!siteConfig.features.videoReviews || videoReviews.length === 0)
-    return null;
+export function VideoReviewCard({
+  video,
+  ...props
+}: {
+  video: VideoReview;
+} & React.ComponentPropsWithoutRef<"article">) {
   return (
-    <section className="bg-alt-cream py-16 sm:py-16">
-      <div className="shell">
-        <SectionHeading
-          eyebrow="Watch their stories"
-          title="Built for business owners who value clarity."
-          align="center"
+    <ReviewCard type="vid" {...props}>
+      <div className="group relative aspect-video overflow-hidden bg-primary">
+        <VideoPlayer
+          provider={video.provider}
+          videoUrl={video.videoUrl}
+          thumbnail={video.thumbnail}
+          title={video.title}
         />
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {videoReviews.map((video) => (
-            <article
-              key={video.videoId}
-              className="overflow-hidden rounded-[1.6rem] bg-white shadow-lg"
-            >
-              <div className="aspect-video bg-primary grid place-items-center">
-                <PlayCircle className="size-12 text-white" />
-              </div>
-              <div className="p-5">
-                <h3 className="font-extrabold text-primary">{video.title}</h3>
-                <p className="mt-1 text-sm text-muted">{video.customer}</p>
-              </div>
-            </article>
-          ))}
+
+        {/* Hover information bar */}
+        <div className="absolute inset-x-0 bottom-0 translate-y-full bg-white/70 p-4 opacity-0 backdrop-blur-md transition-all duration-300 ease-in-out group-hover:translate-y-0 group-hover:opacity-100">
+          <h3 className="font-extrabold text-primary">
+            {video.title}
+          </h3>
+
+          <p className="mt-1 text-sm text-muted">
+            {video.customer}
+          </p>
+
+          {video.role && (
+            <p className="mt-1 text-xs text-muted">
+              {video.role}
+            </p>
+          )}
         </div>
       </div>
-    </section>
+    </ReviewCard>
   );
 }

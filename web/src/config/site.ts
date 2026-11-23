@@ -1,4 +1,3 @@
-import type { Review, VideoReview } from "@/types";
 import airtelLogo from "@/app/companies/Airtel-Logo.svg";
 import mtnLogo from "@/app/companies/MTN-Logo.png";
 import paystackLogo from "@/app/companies/Paystack-Logo.png";
@@ -79,7 +78,7 @@ export const siteConfig = {
   },
 } as const;
 
-//vedio list
+//video list
 export const videos = [
   {
     id: 1,
@@ -87,32 +86,21 @@ export const videos = [
     description: "Get to know more about Brixer.",
     url: "https://www.facebook.com/reel/2195491477910191/",
   },
+  {
+    id: 2,
+    title: "Brixer",
+    description: "Brixer information.",
+    url: "https://www.facebook.com/reel/993520380405828/",
+  },
+  {
+    id: 3,
+    title: "Third Brixer Video",
+    description: "More information about Brixer.",
+    url: "https://www.facebook.com/reel/2245690646212097/",
+  },
 ];
 
 
-export const reviews: Review[] = [
-  {
-    quote: "I registered my business name in under 3 hours. Brixer made me feel like I had a whole compliance team on my side.",
-    name: "Adaeze Okonkwo",
-    role: "CEO, AdaStyle Lagos",
-    initials: "AO"
-  },
-  {
-    quote: "The progress bar is everything. I always knew exactly where my LTD registration was, and my documents came straight to my dashboard.",
-    name: "Emmanuel Musa",
-    role: "Founder, TechBridge Nigeria",
-    initials: "EM"
-  },
-  {
-    quote: "I referred four clients and withdrew ₦12,000 last month. The referral programme has become a useful side income.",
-    name: "Fatima Kabiru",
-    role: "Business Consultant, Abuja",
-    initials: "FK"
-  }
-];
-
-// Add approved video entries here. The section stays hidden while this list is empty.
-export const videoReviews: VideoReview[] = [];
 
 export const faqs = [
   {

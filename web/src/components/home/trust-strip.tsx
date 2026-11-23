@@ -50,7 +50,7 @@ export function TrustStrip() {
 
     const mobileQuery = window.matchMedia("(max-width: 640px)");
 
-    let speed = mobileQuery.matches ? 12 : 22;
+    let speed = 36;
 
     // Measure the position of every logo.
     const measureLayout = () => {
@@ -74,7 +74,7 @@ export function TrustStrip() {
       viewportCenter = track.clientWidth / 2;
 
       // Adjust animation speed for smaller screens.
-      speed = mobileQuery.matches ? 12 : 22;
+      speed = mobileQuery.matches ? 32 : 36;
     };
 
     // Find the logo physically closest to the viewport centre.
@@ -161,7 +161,7 @@ export function TrustStrip() {
         lastTime = time;
       }
 
-      const delta = Math.min((time - lastTime) / 1000, 0.05);
+      const delta = Math.min((time - lastTime) / 1000, 1 / 30);
 
       lastTime = time;
 
@@ -176,6 +176,10 @@ export function TrustStrip() {
       }
 
       frameId = requestAnimationFrame(animate);
+    };
+
+    const handleVisibilityChange = () => {
+      lastTime = 0;
     };
 
     // Handle manual scrolling.
@@ -239,6 +243,7 @@ export function TrustStrip() {
     window.addEventListener("pointerup", handlePointerUp);
     window.addEventListener("pointercancel", handlePointerUp);
     window.addEventListener("resize", handleResize);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     mobileQuery.addEventListener("change", handleResize);
 
@@ -260,6 +265,7 @@ export function TrustStrip() {
       window.removeEventListener("pointerup", handlePointerUp);
       window.removeEventListener("pointercancel", handlePointerUp);
       window.removeEventListener("resize", handleResize);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
 
       mobileQuery.removeEventListener("change", handleResize);
     };
@@ -293,7 +299,7 @@ export function TrustStrip() {
     </div>
 
     {/* Full-width logo track */}
-    <div className="w-full border-y border-white/10 bg-primary py-4 sm:py-5 rounded-lg">
+    <div className="w-full border-y border-white/10 bg-[#e8f1ec] py-3 sm:py-3 rounded-lg">
       <div ref={trackRef} className="trust-logo-track">
         {displayedCompanies.map((company, index) => {
           const isActive = activeIndex === index;
@@ -315,9 +321,6 @@ export function TrustStrip() {
                 />
               </div>
 
-              <span className="trust-logo-name">
-                {company.name}
-              </span>
             </div>
           );
         })}

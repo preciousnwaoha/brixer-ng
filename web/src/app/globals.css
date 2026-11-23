@@ -85,30 +85,52 @@ a {
   scrollbar-width: none;
 }
 
+/* Hero heading entrance */
+@keyframes hero-text-enter {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-text-enter {
+  animation: hero-text-enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 /* Hero Word Animation */
 
 .hero-word-window {
+  --word-height: 0.88em;
+  --word-gap: 0.32em;
+  --slide-step: calc(var(--word-height) + var(--word-gap));
+
   display: block;
   width: max-content;
   max-width: 100%;
-  height: 1.1em;
+  height: 1.11em;
   overflow: hidden;
   line-height: 0.88;
 }
 
 .hero-word-track {
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
   width: max-content;
+  gap: var(--word-gap);
   animation: hero-word-slide 12s infinite;
   will-change: transform;
 }
 
 .hero-word-track > span {
   display: block;
-  height: 0.88em;
+  height: var(--word-height);
   line-height: 0.88;
-  flex: 0 0 0.88em;
+  flex: 0 0 var(--word-height);
   white-space: nowrap;
 }
 
@@ -119,15 +141,15 @@ a {
   }
 
   31%, 56% {
-    transform: translateY(-1.12em);
+    transform: translateY(calc(var(--slide-step) * -1));
   }
 
   62%, 87% {
-    transform: translateY(-2.3em);
+    transform: translateY(calc(var(--slide-step) * -2));
   }
 
   100% {
-    transform: translateY(0em);
+    transform: translateY(0);
   }
 }
 
@@ -176,7 +198,7 @@ a {
 .trust-logo-item {
   display: flex;
   min-width: 0;
-  height: 5.5rem;
+  height: 6rem;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -185,35 +207,25 @@ a {
 }
 
 .trust-logo-image-wrap {
-  display: grid;
-  width: 70%;
-  height: 4rem;
-  place-items: center;
+  display: flex;
+  width: 100%;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .trust-logo-image {
-  width: 75%;
+  width: 100%;
   height: 100%;
+  max-width: 300px;
+  max-height: 4rem;
   object-fit: contain;
-  filter: grayscale(1) brightness(0) invert(1);
+  filter: grayscale(1) brightness(0.5);
   opacity: 0.65;
-  transform: scale(0.92);
+  transform: scale(0.98);
   transition:
     filter 250ms ease,
-    opacity 250ms ease,
-    transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.trust-logo-name {
-  display: block;
-  min-height: 1.25rem;
-  color: white;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-align: center;
-  opacity: 0;
-  transform: translateY(5px);
-  transition:
     opacity 250ms ease,
     transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -222,11 +234,6 @@ a {
   filter: none;
   opacity: 1;
   transform: scale(1.2);
-}
-
-.trust-logo-item.is-active .trust-logo-name {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 /* Mobile */
@@ -243,23 +250,18 @@ a {
   }
 
   .trust-logo-image-wrap {
-    width: 75%;
+    width: 100%;
     height: 4rem;
   }
 
   .trust-logo-image {
-    width: 85%;
-  }
-
-  .trust-logo-name {
-    min-height: 1rem;
-    font-size: 0.75rem;
+    max-width: 130px;
+    max-height: 3.5rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .trust-logo-image,
-  .trust-logo-name {
+  .trust-logo-image {
     transition: none;
   }
 
@@ -267,7 +269,6 @@ a {
     transform: none;
   }
 }
-
 
 
 @keyframes ticker {

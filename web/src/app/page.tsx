@@ -8,7 +8,6 @@ import { ProcessSection } from "@/components/home/process-section";
 import { BankingSection } from "@/components/home/banking-section";
 import { ReferralSection } from "@/components/home/referral-section";
 import { ReviewsSection } from "@/components/reviews/reviews-section";
-import { VideoReviews } from "@/components/reviews/video-reviews";
 import { FaqSection } from "@/components/home/faq-section";
 import { FinalCta } from "@/components/home/final-cta";
 
@@ -23,7 +22,6 @@ export default function HomePage() {
       <BankingSection />
       <ReviewsSection />
       <ReferralSection />
-      <VideoReviews />
       <FaqSection />
       <FinalCta />
     </PublicShell>
