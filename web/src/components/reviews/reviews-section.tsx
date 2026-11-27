@@ -1,85 +1,185 @@
+
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Review, reviews } from "@/config/reviews";
-import { VideoReviewCard } from "@/components/reviews/video-reviews";
 import { VideoReview } from "@/types";
+import { VideoReviewCard } from "@/components/reviews/video-reviews";
 import DualReviewCard from "./dual-review-card";
 
+// The cards to display in one complete sequence.
+type ReviewDisplayItem =
+  | { type: "vid"; data: VideoReview }
+  | { type: "not-vid"; data: Review[] };
+
+// Group non-video reviews in pairs, keeping the original order.
+function buildReviewItems(items: Review[]): ReviewDisplayItem[] {
+  const result: ReviewDisplayItem[] = [];
+  let pending: Review[] = [];
+
+  const flushPending = () => {
+    if (pending.length > 0) {
+      result.push({
+        type: "not-vid",
+        data: pending,
+      });
+
+      pending = [];
+    }
+  };
+
+  items.forEach((item) => {
+    if ("videoUrl" in item) {
+      flushPending();
+
+      result.push({
+        type: "vid",
+        data: item,
+      });
+    } else {
+      pending.push(item);
+
+      if (pending.length === 2) {
+        flushPending();
+      }
+    }
+  });
+
+  flushPending();
+
+  return result;
+}
+
 export function ReviewsSection() {
+  const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const firstGroupRef = useRef<HTMLUListElement>(null);
+
+  // Track the currently expanded video.
+  const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
+  const activeVideoRef = useRef<string | null>(null);
+
+  const displayItems = buildReviewItems(reviews);
+
+  // Handle video selection and expansion.
+  const handleVideoPointerDown = (cardId: string) => {
+    const nextId =
+      activeVideoRef.current === cardId ? null : cardId;
+
+    activeVideoRef.current = nextId;
+    setActiveVideoId(nextId);
+  };
 
   useEffect(() => {
+    const viewport = viewportRef.current;
     const track = trackRef.current;
+    const firstGroup = firstGroupRef.current;
 
-    if (!track || reviews.length === 0) return;
+    if (!viewport || !track || !firstGroup) return;
+
+    // Respect the user's reduced-motion preference.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
 
     let frameId = 0;
     let lastTime = 0;
     let cycleWidth = 0;
-    let scrollPosition = track.scrollLeft;
     let isManuallyScrolling = false;
     let resumeTimer: ReturnType<typeof setTimeout> | undefined;
 
-    // Measure the width of one complete review sequence.
+    const speed = 36;
+
+    // Measure one complete review sequence.
     const measureCycle = () => {
-      const content = track.firstElementChild;
+      const styles = window.getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap) || 0;
 
-      if (!content) return;
+      cycleWidth = firstGroup.getBoundingClientRect().width + gap;
+    };
 
-      const firstCard = content.children[0]?.getBoundingClientRect();
+    // Pause automatic scrolling.
+    const pauseForInteraction = () => {
+      isManuallyScrolling = true;
 
-      const secondCopy =
-        content.children[reviews.length]?.getBoundingClientRect();
-
-      if (firstCard && secondCopy) {
-        cycleWidth = secondCopy.left - firstCard.left;
+      if (resumeTimer) {
+        clearTimeout(resumeTimer);
       }
     };
 
-    // Resume automatic scrolling after user interaction.
+    // Resume after interaction.
     const scheduleResume = () => {
-      if (resumeTimer) clearTimeout(resumeTimer);
+      if (resumeTimer) {
+        clearTimeout(resumeTimer);
+      }
 
       resumeTimer = setTimeout(() => {
-        scrollPosition = track.scrollLeft;
+        // Don't resume while a video is expanded.
+        if (activeVideoRef.current) return;
+
         isManuallyScrolling = false;
         lastTime = 0;
       }, 1600);
     };
 
-    const pauseForInteraction = () => {
-      isManuallyScrolling = true;
+    // Reset the expanded video.
+    const resetActiveVideo = () => {
+      activeVideoRef.current = null;
+      setActiveVideoId(null);
+    };
 
-      if (resumeTimer) clearTimeout(resumeTimer);
+    // Detect pointer interaction inside the review section.
+    const handlePointerDown = (event: PointerEvent) => {
+      pauseForInteraction();
+
+      const target = event.target;
+
+      if (
+        !(target instanceof Element) ||
+        !target.closest("[data-video-review]")
+      ) {
+        resetActiveVideo();
+      }
     };
 
     // Handle manual scrolling.
     const handleScroll = () => {
       if (!isManuallyScrolling) return;
 
-      scrollPosition = track.scrollLeft;
+      resetActiveVideo();
 
-      if (cycleWidth > 0 && scrollPosition >= cycleWidth) {
-        track.scrollLeft -= cycleWidth;
-        scrollPosition = track.scrollLeft;
+      if (cycleWidth > 0 && viewport.scrollLeft >= cycleWidth) {
+        viewport.scrollLeft %= cycleWidth;
       }
 
       scheduleResume();
     };
 
-    // Handle mouse wheel interaction.
+    // Handle mouse wheel and touchpad scrolling.
     const handleWheel = () => {
+      resetActiveVideo();
       pauseForInteraction();
       scheduleResume();
     };
 
+    // Resume after pointer release, unless a video is expanded.
     const handlePointerUp = () => {
-      if (isManuallyScrolling) scheduleResume();
+      if (activeVideoRef.current) return;
+
+      if (isManuallyScrolling) {
+        scheduleResume();
+      }
     };
 
-    // Automatic infinite scrolling.
+    // Handle keyboard scrolling.
+    const handleKeyDown = () => {
+      resetActiveVideo();
+      pauseForInteraction();
+      scheduleResume();
+    };
+
+    // Continuous automatic scrolling.
     const animate = (time: number) => {
       if (!lastTime) lastTime = time;
 
@@ -87,14 +187,17 @@ export function ReviewsSection() {
 
       lastTime = time;
 
-      if (!isManuallyScrolling && cycleWidth > 0) {
-        scrollPosition += 36 * delta;
+      if (
+        !isManuallyScrolling &&
+        !activeVideoRef.current &&
+        cycleWidth > 0
+      ) {
+        const nextPosition = viewport.scrollLeft + speed * delta;
 
-        if (scrollPosition >= cycleWidth) {
-          scrollPosition -= cycleWidth;
-        }
-
-        track.scrollLeft = scrollPosition;
+        viewport.scrollLeft =
+          nextPosition >= cycleWidth
+            ? nextPosition % cycleWidth
+            : nextPosition;
       }
 
       frameId = requestAnimationFrame(animate);
@@ -103,20 +206,23 @@ export function ReviewsSection() {
     // Initial measurement.
     measureCycle();
 
-    // Recalculate when the container or its content changes size.
+    // Recalculate when content dimensions change.
     const resizeObserver = new ResizeObserver(measureCycle);
 
+    resizeObserver.observe(firstGroup);
     resizeObserver.observe(track);
 
-    if (track.firstElementChild) {
-      resizeObserver.observe(track.firstElementChild);
-    }
-
     // Event listeners.
-    track.addEventListener("scroll", handleScroll, { passive: true });
-    track.addEventListener("wheel", handleWheel, { passive: true });
-    track.addEventListener("pointerdown", pauseForInteraction);
-    track.addEventListener("keydown", pauseForInteraction);
+    viewport.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    viewport.addEventListener("wheel", handleWheel, {
+      passive: true,
+    });
+
+    viewport.addEventListener("pointerdown", handlePointerDown);
+    viewport.addEventListener("keydown", handleKeyDown);
 
     window.addEventListener("pointerup", handlePointerUp);
     window.addEventListener("pointercancel", handlePointerUp);
@@ -128,14 +234,16 @@ export function ReviewsSection() {
     return () => {
       cancelAnimationFrame(frameId);
 
-      if (resumeTimer) clearTimeout(resumeTimer);
+      if (resumeTimer) {
+        clearTimeout(resumeTimer);
+      }
 
       resizeObserver.disconnect();
 
-      track.removeEventListener("scroll", handleScroll);
-      track.removeEventListener("wheel", handleWheel);
-      track.removeEventListener("pointerdown", pauseForInteraction);
-      track.removeEventListener("keydown", pauseForInteraction);
+      viewport.removeEventListener("scroll", handleScroll);
+      viewport.removeEventListener("wheel", handleWheel);
+      viewport.removeEventListener("pointerdown", handlePointerDown);
+      viewport.removeEventListener("keydown", handleKeyDown);
 
       window.removeEventListener("pointerup", handlePointerUp);
       window.removeEventListener("pointercancel", handlePointerUp);
@@ -144,48 +252,9 @@ export function ReviewsSection() {
 
   if (reviews.length === 0) return null;
 
-  // Duplicate reviews for seamless looping.
-  const loopedReviews = [...reviews, ...reviews];
-
-  //cards stack
-  let hasStored: number = 0;
-  const newList: {
-    type: "vid" | "not-vid";
-    data: Review | Review[];
-  }[] = [];
-  const dualItemHolder = [];
-  const newListCreator = loopedReviews.forEach((item, index) => {
-    if (Object.hasOwn(item, "videoUrl")) {
-      newList.push({
-        type: "vid",
-        data: item,
-      });
-    } else {
-      if (hasStored === 0) {
-        newList.push({
-          type: "not-vid",
-          data: [item],
-        });
-        hasStored = 1;
-      } else if (hasStored === 1) {
-        const lastData = newList?.[newList.length - 1]?.data;
-
-        if (Array.isArray(lastData)) {
-          lastData.push(item);
-        }
-        hasStored = 2;
-      } else {
-        hasStored = 1;
-        newList.push({
-          type: "not-vid",
-          data: [item],
-        });
-      }
-    }
-  });
-
+  // Build the review sequence once, then duplicate it.
   return (
-    <section id="reviews" className=" py-16 sm:py-16 ">
+    <section id="reviews" className="py-16 sm:py-16">
       <div className="shell-">
         <SectionHeading
           eyebrow="Client stories"
@@ -193,39 +262,54 @@ export function ReviewsSection() {
           align="center"
         />
 
+        {/* Scrollable viewport */}
         <div
-          ref={trackRef}
-          className="w-full overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden mt-12 "
+          ref={viewportRef}
+          className="mt-12 w-full overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           aria-label="Client reviews"
           tabIndex={0}
         >
-          <ul className="flex gap-2.5 sm:gap-3.5 items-stretch w-max h-100">
-            {newList.map((item, index) => {
-              const copy = index < reviews.length ? "first" : "loop";
+          {/* Animation track */}
+          <div
+            ref={trackRef}
+            className="flex h-100 w-max items-stretch gap-2.5 sm:gap-3.5"
+          >
+            {[false, true].map((isDuplicate) => (
+              <ul
+                key={isDuplicate ? "duplicate" : "original"}
+                ref={!isDuplicate ? firstGroupRef : undefined}
+                aria-hidden={isDuplicate}
+                className="flex h-full w-max items-stretch gap-2.5 sm:gap-3.5"
+              >
+                {displayItems.map((item, index) => {
+                  const copy = isDuplicate ? "loop" : "first";
 
-              if (item.type === "vid") {
-                return (
-                  <VideoReviewCard
-                    key={index}
-                    video={item.data as VideoReview}
-                    aria-hidden={copy === "loop"}
-                  />
-                );
-              }
+                  if (item.type === "vid") {
+                    const cardId = `${copy}-${index}`;
 
-              if (item.type === "not-vid") {
-                return (
-                  <DualReviewCard
-                    key={index}
-                    data={item.data as Review[]}
-                    ariaText={copy}
-                  />
-                );
-              }
+                    return (
+                      <VideoReviewCard
+                        key={cardId}
+                        video={item.data}
+                        cardId={cardId}
+                        isExpanded={activeVideoId === cardId}
+                        onVideoPointerDown={handleVideoPointerDown}
+                        aria-hidden={isDuplicate}
+                      />
+                    );
+                  }
 
-              return null;
-            })}
-          </ul>
+                  return (
+                    <DualReviewCard
+                      key={`${copy}-${index}`}
+                      data={item.data}
+                      ariaText={copy}
+                    />
+                  );
+                })}
+              </ul>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,26 +1,34 @@
+
 import { cn } from "@/lib/utils";
-import { ReactNode } from "react";
+import { ComponentPropsWithoutRef, ReactNode } from "react";
+
+type ReviewCardProps = Omit<
+  ComponentPropsWithoutRef<"li">,
+  "children"
+> & {
+  type: "vid" | "img" | "txt";
+  children: ReactNode;
+};
 
 function ReviewCard({
-    type,
-    className,
-  children
-}: {
-    type: "vid" | "img" | "txt";
-    className?: string;
-  children: ReactNode;
-}) {
-
-
+  type,
+  className,
+  children,
+  ...props
+}: ReviewCardProps) {
   return (
-    <li className={cn("flex shrink-0 min-h-0 rounded-xl overflow-hidden border border-alt-sage/25 bg-white shadow-lg ", 
+    <li
+      {...props}
+      className={cn(
+        "flex shrink-0 min-h-0 rounded-xl overflow-hidden border border-alt-sage/25 bg-white shadow-lg",
         type === "vid" && "h-full aspect-9/16",
-        type !== "vid" && "h-1/2 aspect-video ",
-        className && className,
-    )}>
-     {children}
+        type !== "vid" && "h-1/2 aspect-video",
+        className
+      )}
+    >
+      {children}
     </li>
   );
 }
 
-export default ReviewCard
+export default ReviewCard;
