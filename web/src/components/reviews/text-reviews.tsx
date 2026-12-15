@@ -11,9 +11,9 @@ export function TextReviewCard({
   return (
     <ReviewCard
       type="txt"
-      className=" relative flex flex-col border border-alt-sage/25 bg-alt-mint p-3 shadow-lg"
+      className=" relative flex flex-col rounded-3xl border border-alt-sage/25 bg-alt-mint p-3 pt-6 shadow-lg"
     >
-      <div className="flex items-center mb-3 justify-between">
+      <div className="flex items-center mb-4 justify-between">
 
         <div className="flex gap-0.5 text-amber-500">
           {Array.from({ length: 5 }).map((_, index) => (
@@ -21,11 +21,18 @@ export function TextReviewCard({
           ))}
         </div>
 
-        <Quote className=" mt:9 grid size-5 text-alt-sage" fill="currentColor" />
-        
+        <Quote className=" mt:9 grid size-9 text-alt-sage" fill="currentColor" />
+
       </div>
-      
-      <footer className=" flex items-center gap-3">
+
+
+
+
+      <blockquote className="flex-1 shrink break-words text-[18px] leading-7 text-ink">
+        {review.quote}
+      </blockquote>
+
+      <footer className="flex items-center gap-3 mb-4">
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-xs font-extrabold text-white">
           {review.initials}
         </span>
@@ -37,11 +44,6 @@ export function TextReviewCard({
           <p className="text-xs text-muted">{review.role}</p>
         </div>
       </footer>
-
-
-      <blockquote className=" flex-1 shrink break-words text-[14px] leading-7 text-ink">
-        {review.quote}
-      </blockquote>
 
     </ReviewCard>
   );

@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { brandAssets } from "@/config/brand";
 import { env } from "@/lib/env";
 import { escapeHtml } from "@/lib/html";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -21,7 +22,7 @@ async function sendEmail(delivery: Delivery) {
   const resend = new Resend(env.resendKey);
   const subject = delivery.payload.subject ?? "An update from Brixer";
   const body = delivery.payload.body ?? "There is a new update in your Brixer dashboard.";
-  const { data, error } = await resend.emails.send({ from: process.env.RESEND_FROM_EMAIL ?? "The Brand Fixer <notifications@mail.brixer.ng>", to: delivery.destination, subject, html: `<div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:auto;padding:32px;color:#17201c"><div style="display:inline-block;padding:10px 12px;border-radius:12px;background:#1B4332;color:white;font-weight:800">Bx</div><h1 style="margin-top:24px;color:#1B4332">${escapeHtml(subject)}</h1><p style="line-height:1.7">${escapeHtml(body)}</p><a href="${env.siteUrl}/dashboard" style="display:inline-block;margin-top:16px;padding:13px 20px;border-radius:12px;background:#6B3E26;color:white;text-decoration:none;font-weight:700">Open dashboard</a></div>` }, { signal: AbortSignal.timeout(deliveryTimeoutMs), idempotencyKey: `brixer-delivery-${delivery.id}` });
+  const { data, error } = await resend.emails.send({ from: process.env.RESEND_FROM_EMAIL ?? "The Brand Fixer <notifications@mail.brixer.ng>", to: delivery.destination, subject, html: `<div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:auto;padding:32px;color:#17201c"><img src="${escapeHtml(`${env.siteUrl}${brandAssets.png}`)}" alt="The Brand Fixer" width="168" height="48" style="display:block;width:168px;max-width:100%;height:auto;border:0" /><h1 style="margin-top:24px;color:#1B4332">${escapeHtml(subject)}</h1><p style="line-height:1.7">${escapeHtml(body)}</p><a href="${env.siteUrl}/dashboard" style="display:inline-block;margin-top:16px;padding:13px 20px;border-radius:12px;background:#6B3E26;color:white;text-decoration:none;font-weight:700">Open dashboard</a></div>` }, { signal: AbortSignal.timeout(deliveryTimeoutMs), idempotencyKey: `brixer-delivery-${delivery.id}` });
   if (error) throw new Error(error.message);
   return data?.id;
 }

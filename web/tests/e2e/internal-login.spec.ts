@@ -5,14 +5,16 @@ for (const entry of [{ path: "/login", title: "Welcome to Brixer." }, { path: "/
     await page.goto(entry.path);
     await expect(page.getByRole("heading", { name: entry.title, exact: true })).toBeVisible();
     await expect(page.getByText("Preview dashboards", { exact: true })).toHaveCount(0);
-    const logo = page.locator('a[aria-label="Brixer home"]:visible').first();
-    await expect(logo.getByText("The Brand Fixer", { exact: true })).toBeVisible();
+    const logo = page.getByRole("link", { name: "The Brand Fixer home", exact: true }).filter({ visible: true }).first();
+    await expect(logo.locator("img")).toBeVisible();
+    await expect(logo.locator("img")).toHaveAttribute("src", /\/assets\/brand\/the-brand-fixer(?:-inverse)?\.svg$/);
     const icon = page.getByRole("button", { name: "Continue with Google", exact: true }).locator("svg");
     await expect(icon).toHaveAttribute("width", "18"); await expect(icon.locator("path")).toHaveCount(4);
     const fills = await icon.locator("path").evaluateAll((paths) => paths.map((path) => getComputedStyle(path).fill));
     expect(fills).toEqual(["rgb(234, 67, 53)", "rgb(66, 133, 244)", "rgb(251, 188, 5)", "rgb(52, 168, 83)"]);
-    const bounds = await logo.evaluate((node) => { const wordmark = node.querySelector("span.flex")!; const [title, tagline] = [...wordmark.children].map((child) => child.getBoundingClientRect()); return { titleBottom: title.bottom, taglineTop: tagline.top, titleLeft: title.left, taglineLeft: tagline.left }; });
-    expect(bounds.taglineTop).toBeGreaterThanOrEqual(bounds.titleBottom); expect(bounds.taglineLeft).toBe(bounds.titleLeft);
+    const bounds = await logo.locator("img").boundingBox();
+    expect(bounds!.width).toBeGreaterThanOrEqual(140);
+    expect(bounds!.width / bounds!.height).toBeCloseTo(2111 / 601, 1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 }
@@ -63,15 +65,16 @@ test("a role rejection provides account switching without a redirect loop", asyn
   await expect(page).toHaveURL((url) => url.pathname === "/staff/login" && !url.searchParams.has("error"));
 });
 
-test("the header logo tagline is visible on mobile, tablet, and desktop", async ({ page }, testInfo) => {
-  for (const width of [390, 1024, 1440]) {
+test("the custom wordmark is visible on mobile, tablet, and desktop", async ({ page }, testInfo) => {
+  await page.route(/https:\/\/(www\.)?facebook\.com\//, (route) => route.fulfill({ contentType: "text/html", body: "" }));
+  for (const width of [320, 390, 1024, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
     const header = page.locator("header");
-    const tagline = header.getByText("The Brand Fixer", { exact: true });
-    await expect(tagline).toBeVisible();
-    const style = await tagline.evaluate((element) => ({ opacity: getComputedStyle(element).opacity, height: element.getBoundingClientRect().height }));
-    expect(style.opacity).toBe("1"); expect(style.height).toBeGreaterThan(0);
+    const wordmark = header.getByRole("link", { name: "The Brand Fixer home", exact: true }).locator("img");
+    await expect(wordmark).toBeVisible();
+    await expect.poll(() => wordmark.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+    expect((await wordmark.boundingBox())!.height).toBeGreaterThan(35);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await header.screenshot({ path: testInfo.outputPath(`header-${width}.png`) });
   }

@@ -22,9 +22,9 @@ export const siteConfig = {
     { label: "Services", href: "/services" },
     { label: "How it works", href: "/#how-it-works" },
     { label: "Bank Account", href: "/#banking" },
-    { label: "Our Office", href: "/#office" },
+    { label: "Our Office", href: "/office" },
     { label: "Reviews", href: "/#reviews" },
-    { label: "Contact", href: "/#contact" }
+    { label: "Contact", href: "/contact" }
   ],
   stats: [
     { value: "500+", label: "Businesses registered" },
@@ -98,28 +98,29 @@ export const videos = [
     description: "More information about Brixer.",
     url: "https://www.facebook.com/reel/2245690646212097/",
   },
+  {
+    id: 4,
+    title: "Fourth Brixer Video",
+    description: "Even more information about Brixer.",
+    url: "https://www.facebook.com/share/r/1FCHNnyZgS/?mibextid=wwXIfr"
+  },
+  {
+    id: 5,
+    title: "Delivery video from Office",
+    description: "See how we deliver your completed documents.",
+    url: "https://www.facebook.com/share/r/1GrbYVAEG6/"
+  },
+  {
+    id: 6,
+    title: "Before you register your business",
+    description: "The Brand Fixer explains what you need to know before registering your business.",
+    url: "https://www.facebook.com/share/r/19bT2XoJZD/"
+  },
 ];
 
 
 
-export const faqs = [
-  {
-    question: "Can I pay before creating an account?",
-    answer: "Yes. Choose a service and pay as a guest. Log in with your checkout email afterward to complete your service details and follow progress."
-  },
-  {
-    question: "How does the 50% payment option work?",
-    answer: "Eligible services priced at ₦10,000 or more can start with half payment. Other items are paid in full. Settle each item’s balance before downloading its completed documents."
-  },
-  {
-    question: "Where will I receive my completed documents?",
-    answer: "Completed documents are placed in your private Brixer document vault and you receive an email when they are ready."
-  },
-  {
-    question: "Is a corporate bank account included?",
-    answer: "A corporate bank account opening request is included with any CAC registration. A standalone request is also available for ₦5,000."
-  }
-];
+export { homeFaqs as faqs } from "./faqs";
 
 
 

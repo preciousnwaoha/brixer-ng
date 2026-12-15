@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
 const benefits = [
   {
     icon: Landmark,
-    title: "Four partner banks, one workflow",
+    title: "Seven partner banks, one workflow",
     copy: "Compare the configured options and see what each bank needs before you choose.",
   },
   {
@@ -33,9 +33,8 @@ export function BankingSection() {
         <div>
           <SectionHeading
             inverse
-            eyebrow="Banking partners"
             title="We'll setup your business bank account."
-            copy="Request a corporate bank account in the same guided workflow as your CAC registration. We're partenered with four top banks."
+            copy="Request a corporate bank account in the same guided workflow as your CAC registration. We're partenered with seven top banks."
           />
           <div className="mt-8 flex flex-wrap gap-2">
             {siteConfig.banks.map((bank, index) => (

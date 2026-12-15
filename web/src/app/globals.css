@@ -58,9 +58,10 @@ a {
   background: #2d6a4f;
 }
 
-.shell {
-  width: min(100% - 2rem, 76rem);
-  margin-inline: auto;
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[76rem] px-4 md:px-8 lg:px-12;
+  }
 }
 
 .display-title {
@@ -285,8 +286,52 @@ a {
   animation: ticker 30s linear infinite;
 }
 
+@keyframes reviews-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(calc(-1 * var(--reviews-distance)), 0, 0); }
+}
+
+.reviews-marquee-track[data-ready="true"] {
+  animation: reviews-marquee var(--reviews-duration) linear infinite;
+  will-change: transform;
+}
+
+.reviews-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .reviews-marquee-track:has([data-video-review]:hover) {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-marquee-track[data-ready="true"] {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}
+
 .float-card {
   animation: float 5s ease-in-out infinite;
+}
+
+@keyframes process-icon-bounce {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  20% { transform: translateY(-3px) rotate(-3deg); }
+  40% { transform: translateY(1px) rotate(3deg); }
+  65% { transform: translateY(-2px) rotate(-1.5deg); }
+  85% { transform: translateY(0) rotate(1deg); }
+}
+
+@keyframes faq-nudge {
+  0%, 85%, 100% { transform: translateX(0) rotate(0); }
+  88% { transform: translateX(-1px) rotate(-3deg); }
+  91% { transform: translateX(1px) rotate(2.5deg); }
+  94% { transform: translateX(-0.5px) rotate(-1.5deg); }
+  97% { transform: translateX(0.5px) rotate(0.75deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

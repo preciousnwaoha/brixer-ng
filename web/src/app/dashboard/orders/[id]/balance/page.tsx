@@ -23,8 +23,7 @@ export default async function BalancePage({ params }: { params: Promise<{ id: st
       <div className="grid place-items-center py-5">
         <section className="w-full max-w-xl rounded-[1.8rem] border border-line bg-white p-6 shadow-[0_30px_90px_rgba(27,67,50,.1)] sm:p-9">
           <span className="grid size-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-600"><CircleCheckBig className="size-6" /></span>
-          <p className="mt-6 text-xs font-extrabold uppercase tracking-[.18em] text-secondary">Complete your instalment</p>
-          <h1 className="display-title mt-3 text-4xl font-bold text-primary">Settle your service balance.</h1>
+          <h1 className="display-title mt-6 text-4xl font-bold text-primary">Settle your service balance.</h1>
           <p className="mt-3 text-sm leading-6 text-muted">Once confirmed, this item’s completed documents can be downloaded when our team marks them ready.</p>
           <div className="mt-8"><BalancePayment orderId={order.id} reference={order.reference} totalKobo={order.total_kobo} paidKobo={order.paid_kobo} collectEmail={env.demoMode} /></div>
         </section>

@@ -10,6 +10,7 @@ import { ReferralSection } from "@/components/home/referral-section";
 import { ReviewsSection } from "@/components/reviews/reviews-section";
 import { FaqSection } from "@/components/home/faq-section";
 import { FinalCta } from "@/components/home/final-cta";
+import { BusinessGrowthSection } from "@/components/home/business-growth-section";
 
 export default function HomePage() {
   return (
@@ -21,6 +22,7 @@ export default function HomePage() {
       <ProcessSection />
       <BankingSection />
       <ReviewsSection />
+      <BusinessGrowthSection />
       <ReferralSection />
       <FaqSection />
       <FinalCta />

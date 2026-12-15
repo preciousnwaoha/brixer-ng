@@ -5,6 +5,7 @@ interface VideoPlayerProps {
   videoUrl: string;
   thumbnail?: string;
   title: string;
+  tabIndex?: number;
 }
 
 function getEmbedUrl(
@@ -84,10 +85,12 @@ export function VideoPlayer({
   videoUrl,
   thumbnail,
   title,
+  tabIndex,
 }: VideoPlayerProps) {
   if (provider === "direct") {
     return (
       <video
+        tabIndex={tabIndex}
         controls
         playsInline
         preload="metadata"
@@ -108,6 +111,7 @@ export function VideoPlayer({
         <div>
           <p className="font-semibold">Video unavailable</p>
           <a
+            tabIndex={tabIndex}
             href={videoUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -122,6 +126,7 @@ export function VideoPlayer({
 
   return (
     <iframe
+      tabIndex={tabIndex}
       src={embedUrl}
       title={title}
       className="h-full w-full border-0"

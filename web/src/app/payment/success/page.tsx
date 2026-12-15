@@ -29,8 +29,7 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
       <section className="w-full max-w-xl rounded-[2rem] border border-line bg-white p-7 text-center shadow-[0_35px_100px_rgba(27,67,50,.15)] sm:p-11">
         <Logo />
         <span className={`mx-auto mt-9 grid size-16 place-items-center rounded-full ${verified ? "bg-emerald-50 text-emerald-600" : failed ? "bg-red-50 text-red-600" : "bg-amber-50 text-amber-600"}`}><Icon className="size-8" /></span>
-        <p className="mt-6 text-xs font-extrabold uppercase tracking-[.18em] text-secondary">{verified ? "Payment confirmed" : failed ? "Payment not confirmed" : "Confirmation pending"}</p>
-        <h1 className="display-title mt-3 text-4xl font-bold text-primary">{title}</h1>
+        <h1 className="display-title mt-6 text-4xl font-bold text-primary">{title}</h1>
         <p className="mt-4 text-sm leading-7 text-muted">{note}</p>
         {reference && <div className="mt-6 rounded-2xl bg-alt-mint p-4"><p className="text-[10px] font-extrabold uppercase tracking-wider text-muted">Order reference</p><p className="mt-1 break-all text-lg font-black tracking-wide text-primary">{confirmation.orderReference}</p></div>}
         {verified && <ClearPaidCart reference={reference} />}

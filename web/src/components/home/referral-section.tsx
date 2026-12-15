@@ -40,7 +40,6 @@ export function ReferralSection() {
       <div className="shell">
         <div className="grid gap-6 lg:grid-cols-2">
           <SectionHeading
-            eyebrow="Earn while you share"
             title="Refer businesses. Get paid cash."
           />
           <p className="max-w-xl self-end text-base leading-7 text-muted lg:pb-2">

@@ -1,6 +1,16 @@
 import {
-  BadgeCheck, BadgeInfo, Building2, ContactRound, FileCheck2, Handshake,
-  Landmark, LockKeyhole, ShieldCheck, Ship, UsersRound, WalletCards
+  BadgeCheck,
+  BadgeInfo,
+  Building2,
+  ContactRound,
+  FileCheck2,
+  Handshake,
+  Landmark,
+  LockKeyhole,
+  ShieldCheck,
+  Ship,
+  UsersRound,
+  WalletCards,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -16,10 +26,25 @@ const icons = {
   "lock-keyhole": LockKeyhole,
   ship: Ship,
   "contact-round": ContactRound,
-  "wallet-cards": WalletCards
+  "wallet-cards": WalletCards,
 };
 
-export function ServiceIcon({ name, className }: { name: string; className?: string }) {
+export function ServiceIcon({
+  name,
+  className,
+}: {
+  name: string;
+  className?: string;
+}) {
   const Icon = icons[name as keyof typeof icons] ?? Building2;
-  return <span className={cn("grid size-12 place-items-center rounded-2xl bg-alt-mint text-primary", className)}><Icon className="size-5" aria-hidden="true" /></span>;
+  return (
+    <span
+      className={cn(
+        "grid size-10 shrink-0 place-items-center rounded-2xl bg-alt-mint text-primary",
+        className,
+      )}
+    >
+      <Icon className="size-5" aria-hidden="true" />
+    </span>
+  );
 }

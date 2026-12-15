@@ -5,6 +5,8 @@ import review3 from "@/components/reviews/images/review-3.jpg";
 
 export type Review = (TextReview | VideoReview | ImageReview)
 
+export const reviewMarqueeConfig = { fallbackPixelsPerSecond: 36 } as const;
+
 export const reviews: Review[] = [
   {
     quote: "I registered my business name in under 3 hours. Brixer made me feel like I had a whole compliance team on my side.",

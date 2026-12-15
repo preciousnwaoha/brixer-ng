@@ -20,9 +20,9 @@ function ReviewCard({
     <li
       {...props}
       className={cn(
-        "flex shrink-0 min-h-0 rounded-xl overflow-hidden border border-alt-sage/25 bg-white shadow-lg",
+        "flex shrink-0 min-h-0 rounded-3xl overflow-hidden border border-alt-sage/25 bg-white shadow-lg",
         type === "vid" && "h-full aspect-9/16",
-        type !== "vid" && "h-1/2 aspect-video",
+        type !== "vid" && "h-[calc(50%-0.5rem)] w-76",
         className
       )}
     >
